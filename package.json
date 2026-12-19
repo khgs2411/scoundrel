@@ -1,0 +1,16 @@
+{
+  "name": "scoundrel",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun build src/main.ts --outfile public/app.js --target browser --minify",
+    "dev": "bun run build && bun server.ts",
+    "start": "bun run build && bun server.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5.6.0"
+  }
+}

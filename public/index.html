@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Scoundrel — a dungeon in forty-four cards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@500;700&family=Alegreya:ital,wght@0,400;0,600;1,400&family=Grenze+Gotisch:wght@500;700&display=swap" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <h1 class="title">Scoundrel</h1>
+    <nav class="masthead-actions" aria-label="Game">
+      <span class="best" id="best"></span>
+      <button type="button" class="btn btn-quiet" id="btn-rules">Rules</button>
+      <button type="button" class="btn btn-quiet" id="btn-new">New descent</button>
+    </nav>
+  </header>
+
+  <main class="table" id="table">
+    <section class="hero-bar" aria-label="Your hero">
+      <div class="hero-id">
+        <span class="hero-emblem" id="hero-emblem"></span>
+        <div>
+          <p class="hero-name" id="hero-name"></p>
+          <p class="hero-class" id="hero-class"></p>
+        </div>
+      </div>
+      <div class="life" id="life">
+        <span class="life-label">Life</span>
+        <span class="life-value" id="life-value" aria-live="polite">20</span>
+        <span class="life-max">of 20</span>
+        <div class="life-track" id="life-track" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="pile pile-dungeon" aria-label="Dungeon">
+      <div class="pile-stack" id="dungeon-stack"><span class="pile-count" id="dungeon-count">44</span></div>
+      <p class="pile-label">Dungeon</p>
+    </section>
+
+    <section class="room" aria-labelledby="room-heading">
+      <h2 class="room-heading" id="room-heading">Room <span id="room-number">1</span></h2>
+      <ul class="room-cards" id="room-cards" role="list"></ul>
+      <div class="room-actions">
+        <p class="hint" id="hint" aria-live="polite"></p>
+        <button type="button" class="btn" id="btn-flee"><kbd>F</kbd> Flee this room</button>
+      </div>
+      <div class="encounter" id="encounter" hidden></div>
+    </section>
+
+    <section class="pile pile-discard" aria-label="Discard">
+      <div class="pile-stack pile-stack-down" id="discard-stack"><span class="pile-count" id="discard-count">0</span></div>
+      <p class="pile-label">Fallen &amp; spent</p>
+    </section>
+
+    <section class="armory" aria-labelledby="armory-heading">
+      <h2 class="section-heading" id="armory-heading">Weapon in hand</h2>
+      <div class="armory-row" id="armory"></div>
+    </section>
+
+    <section class="chronicle" aria-labelledby="chronicle-heading">
+      <h2 class="section-heading" id="chronicle-heading">Chronicle</h2>
+      <ol class="chronicle-list" id="chronicle" reversed></ol>
+    </section>
+  </main>
+
+  <dialog class="scroll" id="dlg-start" aria-labelledby="start-title">
+    <form method="dialog" class="scroll-body" id="start-form">
+      <h2 id="start-title" class="scroll-title">Who descends?</h2>
+      <p class="scroll-lede">Forty-four cards lie between you and daylight. Pick the soul who goes down.</p>
+      <fieldset class="hero-pick" id="hero-pick">
+        <legend class="visually-hidden">Hero</legend>
+      </fieldset>
+      <div class="scroll-actions">
+        <button type="button" class="btn btn-quiet" id="btn-start-rules">Read the rules first</button>
+        <button type="submit" class="btn btn-gilt" value="start">Begin the descent</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="scroll" id="dlg-rules" aria-labelledby="rules-title">
+    <div class="scroll-body rules">
+      <h2 id="rules-title" class="scroll-title">The rules of the dungeon</h2>
+      <p>You start with 20 life. The Dungeon holds 44 cards. Each turn, four are dealt into a Room.</p>
+      <h3>Facing a room</h3>
+      <p>Face three of the four cards, one at a time, in any order. The fourth stays and becomes part of the next Room.</p>
+      <p>Before you touch a card you may flee: all four go to the bottom of the Dungeon. You can never flee two Rooms in a row.</p>
+      <h3>The cards</h3>
+      <dl class="rules-cards">
+        <dt>Beasts and Undead</dt>
+        <dd>Monsters, worth 2 to 14 (Jack 11, Queen 12, King 13, Ace 14). Fight barehanded and lose their full value in life.</dd>
+        <dt>Weapons</dt>
+        <dd>Worth 2 to 10. Taking one equips it, and your old weapon and every monster it slew are discarded. Striking with a weapon costs you the monster's value minus the weapon's.</dd>
+        <dt>Potions</dt>
+        <dd>Worth 2 to 10. Restore that much life, never above 20. Only the first potion of a turn works: a second one is wasted.</dd>
+      </dl>
+      <h3>A weapon dulls</h3>
+      <p>Once your weapon has slain a monster, it can only strike monsters of equal or lower value than the last one it slew. Anything stronger, you fight barehanded. The weapon stays in hand for weaker foes.</p>
+      <h3>The end</h3>
+      <p>Clear the whole Dungeon and your score is your remaining life, plus the potion's value if you finish at 20 life on a potion. Fall, and your score is minus the value of every monster still waiting.</p>
+      <h3>Keys</h3>
+      <p><kbd>1</kbd>–<kbd>4</kbd> face a card, <kbd>W</kbd> strike with your weapon, <kbd>B</kbd> fight barehanded, <kbd>F</kbd> flee, <kbd>Esc</kbd> step back.</p>
+      <p class="credit">Scoundrel was designed by Zach Gage and Kurt Bieg in 2011. This is a fan-made fantasy edition for personal play.</p>
+      <form method="dialog" class="scroll-actions">
+        <button type="submit" class="btn btn-gilt">Back to the dungeon</button>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="scroll" id="dlg-end" aria-labelledby="end-title">
+    <form method="dialog" class="scroll-body end">
+      <h2 id="end-title" class="scroll-title"></h2>
+      <p class="end-score" id="end-score"></p>
+      <p class="scroll-lede" id="end-text"></p>
+      <div class="scroll-actions">
+        <button type="submit" class="btn btn-quiet" value="look">Look at the table</button>
+        <button type="submit" class="btn btn-gilt" value="again">Descend again</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
