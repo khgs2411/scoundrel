@@ -1,6 +1,6 @@
-// Serves public/ at http://localhost:3000 (PORT overrides).
+// Serves public/ at http://localhost:5173, Vite's default (PORT overrides).
 const root = new URL("./public/", import.meta.url).pathname;
-const port = Number(process.env.PORT ?? 3000);
+const port = Number(process.env.PORT ?? 5173);
 
 Bun.serve({
   port,

@@ -9,7 +9,7 @@ to send down. The hero choice is flavour only; the rules are untouched.
 
 ```sh
 bun install
-bun run dev      # builds public/app.js and serves http://localhost:3000
+bun run dev      # builds public/app.js and serves http://localhost:5173
 bun test         # rules engine tests
 bun run typecheck
 ```
